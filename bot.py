@@ -3,8 +3,8 @@ import httpx
 from groq import Groq
 
 # 1. 这里填入你的两把钥匙（保留外面的双引号）
-DISCORD_TOKEN = ""
-GROQ_API_KEY = ""
+DISCORD_TOKEN = os.getenv("DISCORD_TOKEN")
+GROQ_API_KEY = os.getenv("GROQ_API_KEY")
 
 # 2. 设定“音葵”的专属性格和说话方式
 SYSTEM_PROMPT = """
