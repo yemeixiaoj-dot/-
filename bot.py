@@ -1,4 +1,5 @@
-import discord
+import os
+import discord 
 import httpx
 from groq import Groq
 
@@ -18,13 +19,12 @@ SYSTEM_PROMPT = """
 4.偶尔也会露出黏人可爱【撒娇】的一面（比如讨要咖啡、零食或求夸奖）"""
 
 ai_client = Groq(
-    api_key=GROQ_API_KEY,
-    http_client=httpx.Client(proxy="http://proxy.server:3128")
+    api_key=GROQ_API_KEY
 )
 
 intents = discord.Intents.default()
 intents.message_content = True
-client = discord.Client(intents=intents, proxy="http://proxy.server:3128")
+client = discord.Client(intents=intents)
 
 # 用来保存每个频道最近聊天记录的“记忆笔记本”
 chat_memory = {}
